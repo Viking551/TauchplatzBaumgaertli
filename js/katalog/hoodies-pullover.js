@@ -1,0 +1,21 @@
+/* Katalog: hoodies-pullover */
+KATALOG.push(
+{"id":"hecht","name":"Hecht Pullover","n":60,"ab":false,"tab":"hoodie","slot":"oben","s":{"k":"pulli","c":"#1d1d22","f":["pike",0.115,0.036,0.13,0.155],"z":["logo",0.08,0.25]},"u":"hecht-pullover-tauchen-premium-sweatshirt-baumgaertli"},
+{"id":"rhoodie","name":"Retro Diver Hoodie","n":75,"ab":false,"tab":"hoodie","slot":"oben","s":{"k":"hoodie","c":"#14233c","f":["retro",0.32,0.294,0,0.118],"z":"logob","bio":1},"u":"5bar-retro-diver-herren-taucher-hoodie-nachhaltiger-unisex-kapuzenpullover"},
+{"id":"zhoodie","name":"Zugersee Tauchplatz-Hoodie","n":75,"ab":false,"tab":"hoodie","slot":"oben","s":{"k":"hoodie","c":"#1c1c20","f":["alpha",0.062,0.045,0.15,0.163],"b":["map",0.262,0.46,0,-0.11],"z":"logo","bio":1},"u":"5bar-zugersee-tauchplatz-hoodie-mit-swisstopo-daten-bio-baumwolle"},
+{"id":"breathe","name":"Just Breathe Hoodie","n":75,"ab":false,"tab":"hoodie","slot":"oben","s":{"k":"hoodie","c":"#1c1c20","f":["logo",0.1,0.1,0.15,0.144],"b":["logogr",0.34,0.34,0,0.045],"z":0,"bio":1},"u":"5bar-just-breathe-hoodie-nachhaltiger-unisex-kapuzenpullover"},
+{"id":"ant1","name":"Antarctica Hoodie","n":75,"ab":false,"tab":"hoodie","slot":"oben","s":{"k":"hoodie","c":"#1c1c20","f":["antu",0.133,0.1175,0.15,0.144],"b":["ant",0.41,0.454,0,-0.07],"z":"logo","bio":1},"u":"antarktis-hoodie"},
+{"id":"ant2","name":"Antarctica Hoodie Unisex","n":75,"ab":false,"tab":"hoodie","slot":"oben","s":{"k":"hoodie","c":"#14233c","f":["antu",0.133,0.1175,0.15,0.144],"b":["ant",0.41,0.454,0,-0.07],"z":"logo","bio":1},"u":"antarktis-hoodie-frauen"},
+{"id":"ant3","name":"Original Polardiver Hoodie","n":75,"ab":false,"tab":"hoodie","slot":"oben","s":{"k":"hoodie","c":"#1c1c20","f":["antu",0.133,0.1175,0.15,0.144],"b":["ant",0.41,0.454,0,-0.07],"z":"logo","bio":1},"u":"original-unisex-antarctica-hoodie-by-our-polardiver"},
+{"id":"d12h","name":"D12 Hoodie","n":75,"ab":false,"tab":"hoodie","slot":"oben","s":{"k":"hoodie","c":"#1c1c20","f":["d12s",0.06,0.109,0.15,0.144],"b":["logogr",0.34,0.34,0,0.045],"z":0,"bio":1},"u":"5bar-d12-unisex-taucher-kapuzenpullover"},
+{"id":"d85h","name":"D8.5 Hoodie","n":75,"ab":false,"tab":"hoodie","slot":"oben","s":{"k":"hoodie","c":"#14233c","f":["d85",0.06,0.106,0.15,0.144],"b":["logogr",0.34,0.34,0,0.045],"z":0,"bio":1},"u":"5bar-d8-5-unisex-taucher-kapuzenpullover"},
+{"id":"hhm","name":"Hecht Hoodie Herren","n":60,"ab":true,"tab":"hoodie","slot":"oben","s":{"k":"hoodie","c":"#2148c0","f":["hechtg",0.345,0.113,0,0.09],"z":"logog"},"u":"5bar-hecht-kapuzenpullover-2"},
+{"id":"hhf","name":"Hecht Hoodie Damen","n":60,"ab":true,"tab":"hoodie","slot":"oben","s":{"k":"hoodie","c":"#1c1c20","f":["hechtg",0.33,0.108,0,0.08],"z":"logog"},"u":"5bar-hecht-kapuzenpullover-1"},
+{"id":"polyh","name":"Polygon Hecht Hoodie","n":60,"ab":false,"tab":"hoodie","slot":"oben","s":{"k":"hoodie","c":"#1b2638","f":["poly",0.46,0.186,0,0.083],"z":"logob"},"u":"5bar-polygon-hecht-kapuzenpullover-hoodie"},
+{"id":"nhd","name":"Narcosis Hoodie Herren dunkel","n":60,"ab":true,"tab":"hoodie","slot":"oben","s":{"k":"hoodie","c":"#1c1c20","f":["narcw",0.325,0.094,0,0.162],"z":"logo"},"u":"5bar-nitrogen-narcosis-kapuzenpullover-dunkel"},
+{"id":"nhfd","name":"Narcosis Hoodie Damen dunkel","n":60,"ab":true,"tab":"hoodie","slot":"oben","s":{"k":"hoodie","c":"#1c1c20","f":["narcw",0.325,0.094,0,0.162],"z":"logo"},"u":"5bar-nitrogen-narcosis-kapuzenpullover-dunkel-copy"},
+{"id":"nhh","name":"Narcosis Hoodie Herren hell","n":60,"ab":true,"tab":"hoodie","slot":"oben","s":{"k":"hoodie","c":"#f7f7f5","f":["narcb",0.325,0.105,0,0.162],"z":"logob"},"u":"5bar-nitrogen-narcosis-kapuzenpullover-hell"},
+{"id":"nhfh","name":"Narcosis Hoodie Damen hell","n":60,"ab":true,"tab":"hoodie","slot":"oben","s":{"k":"hoodie","c":"#f7f7f5","f":["narcb",0.325,0.105,0,0.162],"z":"logob"},"u":"5bar-nitrogen-narcosis-kapuzenpullover-hell-copy"},
+{"id":"rpm","name":"Retro Diver Pullover Herren","n":54.9,"ab":true,"tab":"hoodie","slot":"oben","s":{"k":"pulli","c":"#908e8a","f":["retro",0.387,0.355,0,0.095],"z":["logob",0.062,0.25]},"u":"retro-diver-pullover"},
+{"id":"rpf","name":"Retro Diver Pullover Damen","n":54.9,"ab":true,"tab":"hoodie","slot":"oben","s":{"k":"pulli","c":"#27408f","f":["retro",0.387,0.355,0,0.095],"z":["logob",0.062,0.25]},"u":"frauen-retro-diver-pullover"}
+);

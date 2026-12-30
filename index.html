@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5bar am Baumgärtli</title>
+<meta name="claude:search" content="Begehbare, realistische 3D-Welt am Tauchplatz Baumgärtli in Immensee am Zugersee. Als Frau, Mann oder Kind in den 5bar.ch Shop gehen, zwischen Kleiderständern alle Kleider ansehen und anprobieren, begleitet von Verkäuferin Mia, auf dem Tieftalweg bis zum Restaurant spazieren und an der Steilwand bis zum Wrack auf 53 Meter abtauchen.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+<canvas id="c" aria-label="3D-Welt am Tauchplatz. Laufen mit den Pfeiltasten oder WASD, umschauen durch Ziehen."></canvas>
+<div id="vig"></div>
+<div id="talk" class="off"></div>
+<canvas id="radar" width="220" height="220" hidden aria-hidden="true"></canvas>
+<div id="hud" hidden>
+  <div id="info"><span id="where">Ufer</span><b class="num" id="deep" hidden></b><span id="disc">0/7 entdeckt</span></div>
+  <button id="kat" hidden>Katalog</button><button id="fit">Mein Outfit</button>
+</div>
+<div id="say" class="off" role="status"></div>
+<div id="joy" hidden><i></i></div>
+<div id="swim" hidden><button id="up">Hoch</button><button id="dn">Runter</button></div>
+
+<section id="start">
+  <div><h1>5bar am Baumgärtli</h1><p>Anziehen, spazieren, abtauchen.</p></div>
+  <p id="lade">Die Welt wird geladen …</p><div><div class="pick" hidden><button data-s="f">Frau</button><button data-s="k">Kind</button><button data-s="m">Mann</button></div></div>
+</section>
+
+<section class="sheet" id="shop" hidden aria-label="Katalog">
+  <div class="top"><div id="cur"></div><button id="out">Fertig</button></div>
+  <div class="tabs" id="tabs"></div><div class="goods" id="goods"></div>
+</section>
+
+<div id="list" role="dialog" aria-modal="true" aria-labelledby="lh" hidden><div><h2 id="lh">Mein Outfit</h2><div id="lb"></div><div class="act"><button id="weiter">Weiter spazieren</button><button class="q" id="home">Zurück vor den Shop</button><button class="q" id="ton">Ton: an</button></div></div></div>
+<div id="card" hidden></div>
+<button id="tafel" hidden>Karte ansehen</button>
+<div id="gross" role="dialog" aria-modal="true" aria-label="Karte des Zugersees" hidden><svg id="ksvg" xmlns="http://www.w3.org/2000/svg"></svg><p>Mit zwei Fingern zoomen, mit einem schieben</p><button id="kzu">Schliessen</button></div>
+<div id="film" hidden><b class="num" id="ftief" hidden></b><canvas id="fprofil" role="img" aria-label="Tauchprofil: Tiefe und Zeit" hidden></canvas><p id="ftext" role="status"></p><button id="fweg">Überspringen</button></div>
+<div id="person" hidden></div>
+<div id="fade"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<!-- Reihenfolge beibehalten: spätere Dateien benutzen frühere -->
+<!-- Daten: Bilder, Körper, Karte -->
+<script src="js/daten/bilder.js"></script>
+
+<!-- Katalog: hier stehen alle Artikel -->
+<script src="js/katalog/t-shirts.js"></script>
+<script src="js/katalog/hoodies-pullover.js"></script>
+<script src="js/katalog/tops-bademode.js"></script>
+<script src="js/katalog/hosen-leggings.js"></script>
+<script src="js/katalog/caps-muetzen.js"></script>
+<script src="js/katalog/socken-flipflops.js"></script>
+<script src="js/katalog/kinder.js"></script>
+<script src="js/katalog/extras.js"></script>
+<script src="js/katalog/trockenanzuege.js"></script>
+
+<!-- Daten: Bilder, Körper, Karte -->
+<script src="js/daten/zugersee-karte.js"></script>
+<script src="js/daten/koerper.js"></script>
+<script src="js/daten/haende.js"></script>
+
+<!-- Grundlagen -->
+<script src="js/kern/helfer.js"></script>
+<script src="js/kern/rauschen.js"></script>
+
+<!-- Figuren -->
+<script src="js/figur/koerper.js"></script>
+
+<!-- Kleider -->
+<script src="js/kleider/schnitt.js"></script>
+<script src="js/kleider/rundhals.js"></script>
+<script src="js/kleider/stoff.js"></script>
+
+<!-- Figuren -->
+<script src="js/figur/farben.js"></script>
+
+<!-- Kleider -->
+<script src="js/kleider/caps-muetzen.js"></script>
+<script src="js/kleider/kapuze.js"></script>
+<script src="js/kleider/hoodie-tanks.js"></script>
+<script src="js/kleider/kordeln.js"></script>
+
+<!-- Figuren -->
+<script src="js/figur/haare.js"></script>
+<script src="js/figur/haarschnitte.js"></script>
+
+<!-- Kleider -->
+<script src="js/kleider/flipflops.js"></script>
+
+<!-- Figuren -->
+<script src="js/figur/gesicht.js"></script>
+
+<!-- Kleider -->
+<script src="js/kleider/anziehen.js"></script>
+<script src="js/kleider/schuhe-socken.js"></script>
+
+<!-- Figuren -->
+<script src="js/figur/frisuren.js"></script>
+
+<!-- Kleider -->
+<script src="js/kleider/trockenanzug.js"></script>
+<script src="js/kleider/trinkflasche.js"></script>
+<script src="js/kleider/tauchmaske.js"></script>
+<script src="js/kleider/tauchausruestung.js"></script>
+<script src="js/kleider/zusatzausruestung.js"></script>
+
+<!-- Figuren -->
+<script src="js/figur/figur.js"></script>
+<script src="js/figur/bart.js"></script>
+
+<!-- Kleider -->
+<script src="js/kleider/narcosis-leggings.js"></script>
+
+<!-- Figuren -->
+<script src="js/figur/augen.js"></script>
+
+<!-- Kleider -->
+<script src="js/kleider/am-buegel.js"></script>
+
+<!-- Figuren -->
+<script src="js/figur/begruessung.js"></script>
+
+<!-- Tiere -->
+<script src="js/tiere/hecht.js"></script>
+<script src="js/tiere/fischbau.js"></script>
+<script src="js/tiere/egli.js"></script>
+<script src="js/tiere/truesche.js"></script>
+<script src="js/tiere/sonnenbarsch.js"></script>
+
+<!-- Welt draussen -->
+<script src="js/daten/seegrund-tiefen.js"></script>
+<script src="js/welt/gelaende-form.js"></script>
+
+<!-- Grundlagen -->
+<script src="js/kern/texturen.js"></script>
+<script src="js/kern/licht-himmel.js"></script>
+
+<!-- Welt draussen -->
+<script src="js/welt/boden.js"></script>
+<script src="js/welt/berge.js"></script>
+<script src="js/welt/wasser.js"></script>
+<script src="js/welt/ufer.js"></script>
+<script src="js/welt/tritt.js"></script>
+<script src="js/welt/strasse-immensee.js"></script>
+<script src="js/welt/pflanzen.js"></script>
+<script src="js/welt/baeume.js"></script>
+<script src="js/welt/buesche.js"></script>
+<script src="js/welt/gras.js"></script>
+<script src="js/welt/felsen-hang.js"></script>
+<script src="js/welt/strasse-parkplatz.js"></script>
+<script src="js/welt/autos.js"></script>
+<script src="js/welt/restaurant.js"></script>
+<script src="js/welt/seeterrasse.js"></script>
+<script src="js/welt/steg.js"></script>
+<script src="js/welt/haeuser-landzunge.js"></script>
+<script src="js/welt/platzbaum.js"></script>
+<script src="js/welt/ladentuer-ort.js"></script>
+<script src="js/welt/laden-fassade.js"></script>
+<script src="js/welt/baenke.js"></script>
+<script src="js/welt/schaufenster.js"></script>
+<script src="js/welt/tafel-zugersee.js"></script>
+<script src="js/welt/alpha-flagge.js"></script>
+
+<!-- Unter Wasser -->
+<script src="js/tauchplatz/seegras.js"></script>
+<script src="js/tauchplatz/liste.js"></script>
+<script src="js/tauchplatz/felsblock.js"></script>
+<script src="js/tauchplatz/steilwand.js"></script>
+<script src="js/tauchplatz/geroellfeld.js"></script>
+<script src="js/tauchplatz/hase-und-zwerg-22m.js"></script>
+<script src="js/tauchplatz/anker.js"></script>
+<script src="js/tauchplatz/baumstamm-20m.js"></script>
+<script src="js/tauchplatz/schneise.js"></script>
+<script src="js/tauchplatz/baum-25m.js"></script>
+<script src="js/tauchplatz/lichtleiter-25m.js"></script>
+<script src="js/tauchplatz/trueschen-40m.js"></script>
+<script src="js/tauchplatz/wrack-53m.js"></script>
+<script src="js/tauchplatz/kamberkrebs.js"></script>
+<script src="js/tauchplatz/roehre-5m.js"></script>
+<script src="js/tauchplatz/hechte.js"></script>
+<script src="js/tauchplatz/egli-schwarm.js"></script>
+<script src="js/tauchplatz/blasen-schwebeteilchen.js"></script>
+
+<!-- Welt draussen -->
+<script src="js/welt/bewegung.js"></script>
+
+<!-- Füllstation -->
+<script src="js/fuellstation/anfang.js"></script>
+<script src="js/fuellstation/werkzeug.js"></script>
+<script src="js/fuellstation/boden-waende.js"></script>
+<script src="js/fuellstation/vordach.js"></script>
+<script src="js/fuellstation/schrank.js"></script>
+<script src="js/fuellstation/manometer-leitungen.js"></script>
+<script src="js/fuellstation/schlaeuche.js"></script>
+<script src="js/fuellstation/schranktuer.js"></script>
+<script src="js/fuellstation/flaschen.js"></script>
+<script src="js/fuellstation/fertig.js"></script>
+
+<!-- Laden innen -->
+<script src="js/laden/szene.js"></script>
+<script src="js/laden/werkzeug.js"></script>
+<script src="js/laden/raum.js"></script>
+<script src="js/laden/ausstellen.js"></script>
+<script src="js/laden/wandregale.js"></script>
+<script src="js/laden/hosenstaender.js"></script>
+<script src="js/laden/muetzentisch.js"></script>
+<script src="js/laden/sockentisch.js"></script>
+<script src="js/laden/kasse.js"></script>
+<script src="js/laden/tuer-design-studio.js"></script>
+<script src="js/laden/trockenanzuege.js"></script>
+<script src="js/laden/umkleide-podest.js"></script>
+<script src="js/laden/fertig.js"></script>
+<script src="js/laden/pfeile-wege.js"></script>
+<script src="js/laden/fotos-personen.js"></script>
+<script src="js/laden/mia.js"></script>
+
+<!-- Design Studio -->
+<script src="js/studio/szene.js"></script>
+<script src="js/studio/bleistift.js"></script>
+<script src="js/studio/skizzen.js"></script>
+<script src="js/studio/werkzeug.js"></script>
+<script src="js/studio/raum.js"></script>
+<script src="js/studio/skizzen-aufhaengen.js"></script>
+<script src="js/studio/schreibtisch.js"></script>
+<script src="js/studio/zeichentisch.js"></script>
+<script src="js/studio/prototyp-puppe.js"></script>
+<script src="js/studio/lampen-logo.js"></script>
+<script src="js/studio/papier-am-boden.js"></script>
+<script src="js/studio/fertig.js"></script>
+<script src="js/studio/gehen.js"></script>
+<script src="js/studio/bildschirm.js"></script>
+<script src="js/studio/lina.js"></script>
+
+<!-- Spielablauf -->
+<script src="js/spiel/zustand.js"></script>
+<script src="js/spiel/leute-am-see.js"></script>
+<script src="js/spiel/anzeige.js"></script>
+<script src="js/spiel/steuerung.js"></script>
+<script src="js/daten/schritte.js"></script>
+<script src="js/spiel/toene.js"></script>
+<script src="js/spiel/lichtleiter.js"></script>
+<script src="js/spiel/startmenue.js"></script>
+<script src="js/spiel/laufen.js"></script>
+<script src="js/spiel/flasche-fuellen.js"></script>
+<script src="js/spiel/schaufenster-karten.js"></script>
+<script src="js/spiel/wellenringe.js"></script>
+<script src="js/spiel/schwimmen.js"></script>
+<script src="js/spiel/kamera-draussen.js"></script>
+<script src="js/spiel/luftblasen.js"></script>
+<script src="js/spiel/sprechblasen.js"></script>
+<script src="js/spiel/laden-betreten.js"></script>
+<script src="js/spiel/studio-betreten.js"></script>
+<script src="js/spiel/katalog-oeffnen.js"></script>
+<script src="js/spiel/anprobe-karten.js"></script>
+<script src="js/spiel/mia-begruessen.js"></script>
+<script src="js/spiel/mia-fluestert.js"></script>
+<script src="js/spiel/kamera-laden.js"></script>
+<script src="js/spiel/katalog-anprobe.js"></script>
+<script src="js/spiel/mein-outfit.js"></script>
+<script src="js/spiel/radar.js"></script>
+<script src="js/spiel/tafel-gross.js"></script>
+<!-- Tauchguide -->
+<script src="js/tauchguide/nik.js"></script>
+<script src="js/tauchguide/buddy.js"></script>
+<script src="js/tauchguide/ruestbank.js"></script>
+<script src="js/tauchguide/reglersatz.js"></script>
+<script src="js/tauchguide/routen.js"></script>
+<script src="js/tauchguide/profil.js"></script>
+<script src="js/tauchguide/film.js"></script>
+<script src="js/spiel/doppel-fuellen.js"></script>
+<script src="js/spiel/schleife.js"></script>
+<script src="js/spiel/direktstart.js"></script>
+</body>
+</html>
