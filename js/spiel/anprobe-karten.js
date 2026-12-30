@@ -99,7 +99,7 @@ function staender() {
 }
 const kaertchen = ({ p }) => {
   const an = fitNow()[p.slot] === p.id;
-  return `<div><img src="${BILD[p.id]}" alt=""><span><b>${p.name}</b>${p.price}</span><button data-id="${p.id}" class="${an ? 'on' : ''}">${p.slot === 'hand' ? (an ? 'Zurückstellen' : 'In die Hand nehmen') : an ? 'Ausziehen' : 'Anziehen'}</button>${an && p.u ? `<a href="${p.url}" target="_blank" rel="noopener">Im Shop ansehen</a>` : ''}${an && POLARDIVER.ids.includes(p.id) ? `<a href="${POLARDIVER.insta}" target="_blank" rel="noopener">@polardiver87 auf Instagram</a>` : ''}</div>`;
+  return `<div><img src="${BILD[p.id]}" alt=""><span><b>${p.name}</b>${p.price}</span><button data-id="${p.id}" class="${an ? 'on' : ''}">${p.slot === 'hand' ? (an ? 'Zurückstellen' : 'In die Hand nehmen') : an ? 'Ausziehen' : 'Anziehen'}</button>${groesse(p) ? `<small class="gr">${groesse(p)}</small>` : ''}${an && p.u ? `<a href="${p.url}" target="_blank" rel="noopener">Im Shop ansehen</a>` : ''}${an && POLARDIVER.ids.includes(p.id) ? `<a href="${POLARDIVER.insta}" target="_blank" rel="noopener">@polardiver87 auf Instagram</a>` : ''}</div>`;
 };
 $('card').onclick = (e) => {
   const d = e.target.dataset;

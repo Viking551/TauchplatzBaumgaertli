@@ -407,7 +407,7 @@ function stoff(s, art, sp, klein, hint) {
       if (bott) li([0, py(m.bund - 0.035 * m.f)], [w, py(m.bund - 0.035 * m.f)], 0.35);
     }
     g.globalCompositeOperation = 'overlay';
-    g.globalAlpha = art === 'tee' ? 0.3 : art === 'jeans' ? 0.34 : klein ? 0.5 : 0.8;
+    g.globalAlpha = istTee(art) ? 0.3 : art === 'jeans' ? 0.34 : klein ? 0.5 : 0.8;
     const pt = g.createPattern(web(), 'repeat');
     g.fillStyle = pt;
     g.fillRect(0, 0, w, h);

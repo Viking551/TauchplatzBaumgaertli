@@ -26,7 +26,7 @@
     bar.rotation.z = Math.PI / 2;
     g.add(bar);
     buegel(g, y - 0.05, 0.56);
-    if (p.s.k === 'tee' || p.s.k === 'pulli') {
+    if (istTee(p.s.k) || p.s.k === 'pulli') {
       const m = mesh(rundhals(s, p.s.k, true), std(p.s.c, { roughness: 0.95, side: THREE.DoubleSide }));
       m.scale.set(k, k, k * 0.61);
       m.position.y = q.position.y;

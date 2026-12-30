@@ -31,7 +31,12 @@ const zeigBild = (() => {
 /* Wer aus dem 5bar-Team trägt was? Erst das Foto (aus dem Shop auf 5bar.ch), dann kommt Mia dazu
    und flüstert (leise: true) oder sagt den Satz ganz normal */
 const PERSONEN = {
-  d12bio: { bild: 'markus', name: 'Markus', text: 'Psst, ich glaub, er ist noch Single.', leise: true },
+  d12bio: {
+    bild: 'markus',
+    name: 'Markus',
+    text: 'Psst, ich glaub, er ist noch Single. Und das Shirt ist oversize: Hier empfehle ich generell eine Grösse kleiner.',
+    leise: true,
+  },
   retro: { bild: 'claudia', name: 'Claudia', text: 'Claudia isch en cooli, gäl?', leise: false },
 };
 const personFoto = (id) => {
@@ -39,7 +44,7 @@ const personFoto = (id) => {
   if (!p) return false;
   zeigBild(`personen/${p.bild}.webp`, `${p.name} trägt dieses Shirt`, 2600, () => {
     /* draussen am Schaufenster ist Mia nicht dabei */
-    if (!fluestern(p.text, p.leise)) say((p.leise ? 'Mia flüstert: ' : 'Mia: ') + p.text, 4200);
+    if (!fluestern(p.text, p.leise)) say((p.leise ? 'Mia flüstert: ' : 'Mia: ') + p.text, 4200 + p.text.length * 25);
   });
   return true;
 };

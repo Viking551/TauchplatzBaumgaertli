@@ -50,7 +50,9 @@ function fluestern(text, leise = true) {
     h0 = mia.h,
     weg = Math.hypot(zx - x0, zz - z0),
     t1 = Math.max(0.5, weg / 1.35),
-    T = 6.4,
+    /* längere Sätze bleiben länger stehen */
+    LG = Math.max(0, text.length / 15 - 4.6),
+    T = 6.4 + LG,
     off = V3(0, 0, 0);
   let zeit = 0,
     gesagt = false,
@@ -82,12 +84,12 @@ function fluestern(text, leise = true) {
         q = zeit - t1,
         x = x0 + (zx - x0) * e,
         z = z0 + (zz - z0) * e,
-        nah = leise ? ss(0, 0.7, q) * (1 - ss(5.2, 6, q)) : 0,
-        kopfHin = (leise ? 1 : 0.7) * ss(0.2, 0.9, q) * (1 - ss(5.4, 6.1, q)),
+        nah = leise ? ss(0, 0.7, q) * (1 - ss(5.2 + LG, 6 + LG, q)) : 0,
+        kopfHin = (leise ? 1 : 0.7) * ss(0.2, 0.9, q) * (1 - ss(5.4 + LG, 6.1 + LG, q)),
         gang = Math.atan2(zx - x0, zz - z0),
         zuOhr = Math.atan2(mitte.x - vor.x * 0.02 - zx, mitte.z - vor.z * 0.02 - zz);
       /* deine Figur hört zu: Kopf leicht zu Mia geneigt, danach ein Blick zu ihr */
-      const blick = leise ? ss(5.3, 5.7, q) : 1;
+      const blick = leise ? ss(5.3 + LG, 5.7 + LG, q) : 1;
       me.cfg.geste = {
         w: kopfHin,
         spine05: [0, 0, -s * 0.08 * nah],
@@ -148,13 +150,13 @@ function fluestern(text, leise = true) {
         });
       if (q > 0.65 && !gesagt) {
         gesagt = true;
-        mia.say(text, 4.9, leise ? 'f' : '');
+        mia.say(text, 4.9 + LG, leise ? 'f' : '');
         if (!leise) mia.freude = true;
       }
       mia.tt -= dt;
       mia.zier(dt, t);
       /* Kamera */
-      const kf = ss(0, 0.9, zeit) * (imKatalog ? 1 - ss(5.6, 6.4, q) : 1),
+      const kf = ss(0, 0.9, zeit) * (imKatalog ? 1 - ss(5.6 + LG, 6.4 + LG, q) : 1),
         hy = mitte.y + (me.hoehe + mia.hoehe) * 0.5 * 0.9,
         mx = (mitte.x + zx) / 2,
         mz = (mitte.z + zz) / 2;

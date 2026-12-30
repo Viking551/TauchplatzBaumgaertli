@@ -98,6 +98,17 @@ const POLARDIVER = {
   insta: 'https://www.instagram.com/polardiver87/',
   text: 'Hey, das sind die Original-Tauchplätze von Mike drauf, die er alle betaucht hat! Folge ihm doch auf Instagram: @polardiver87. Und hast du gewusst, dass 10 % vom Preis direkt an den Antarctic Research Trust gehen?',
 };
+/* Grössenberatung: Oversize fällt gross aus, Hoodies tragen Männer lieber locker */
+const groesse = (p) =>
+  save.sex === 'k' || p.tab === 'kind'
+    ? ''
+    : p.s.k === 'otee'
+      ? 'Oversize: eine Grösse kleiner nehmen'
+      : p.s.k === 'hoodie'
+        ? save.sex === 'm'
+          ? 'Für lockeren Sitz eine Grösse grösser'
+          : 'Deine normale Grösse passt'
+        : '';
 let lob = {},
   alt = '';
 mia.say = (s, ms = 4.6, gross = '') => {
@@ -124,9 +135,38 @@ mia.lobe = (p, voll) => {
     if (s === alt) s = voll ? VOLL[1] : a[(lob[k] + 1) % a.length];
   }
   alt = s;
-  if (polar) mia.say(s, 14, '1');
+  /* beim ersten Hoodie ein Tipp zur Grösse: Männern flüstert sie ihn zu, sonst sagt sie ihn dazu */
+  const tipp = p.s.k === 'hoodie' && groesse(p) && !lob['gr' + save.sex],
+    mann = save.sex === 'm';
+  if (tipp) lob['gr' + save.sex] = 1;
+  if (polar)
+    mia.say(
+      s +
+        (tipp
+          ? mann
+            ? ' Und nimm ihn eine Grösse grösser, dann sitzt er schön locker.'
+            : ' Bei Hoodies passt dir deine normale Grösse.'
+          : ''),
+      tipp ? 16 : 14,
+      '1',
+    );
   else if (personFoto(p.id)) mia.tt = 0;
-  else mia.say(s, 5.4);
+  else if (
+    tipp &&
+    mann &&
+    fluestern('Psst, bei Hoodies empfehle ich Männern generell eine Grösse grösser. Dann sitzt er schön locker.')
+  )
+    mia.tt = 0;
+  else
+    mia.say(
+      s +
+        (tipp
+          ? mann
+            ? ' Nimm Hoodies eine Grösse grösser, für einen lockeren Sitz.'
+            : ' Bei Hoodies passt dir deine normale Grösse.'
+          : ''),
+      tipp ? 7.5 : 5.4,
+    );
   mia.hop = 2.4;
   mia.freude = true;
   let i = 0;
@@ -193,26 +233,24 @@ mia.tick = (dt, t, px, pz, yaw, fix) => {
     d = Math.hypot(dx, dz);
   if (d > 0.4) mia.go = true;
   if (d < 0.12) mia.go = false;
-  let sp = 0;
+  let sp = 0,
+    gang = Math.atan2(dx, dz);
   if (mia.go) {
     sp = Math.min(1, d * 1.4);
-    const st = Math.min(d, sp * 1.4 * dt),
-      nx = mia.x + (dx / d) * st,
-      nz = mia.z + (dz / d) * st,
-      frei = (x, z) => inFree(x, z) || !inFree(mia.x, mia.z);
-    if (frei(nx, nz)) {
-      mia.x = nx;
-      mia.z = nz;
-    } else if (frei(nx, mia.z)) mia.x = nx;
-    else if (frei(mia.x, nz)) mia.z = nz;
-    else {
-      mia.go = false;
-      mia.platz = [mia.x, mia.z];
+    let st = sp * 1.4 * dt;
+    for (let i = 0; i < 3 && st > 1e-5; i++) {
+      const [wx, wz] = miaWegpunkt(i ? 0 : dt, tx, tz, px, pz),
+        l = Math.hypot(wx - mia.x, wz - mia.z),
+        k = l > st ? st / l : 1;
+      if (l > 0.02) gang = Math.atan2(wx - mia.x, wz - mia.z);
+      mia.x += (wx - mia.x) * k;
+      mia.z += (wz - mia.z) * k;
+      st -= l * k;
     }
-  }
+  } else WEG.plan = null;
 
   const nah = Math.hypot(px - mia.x, pz - mia.z) < 5.5,
-    zu = sp > 0.35 ? Math.atan2(dx, dz) : nah ? Math.atan2(px - mia.x, pz - mia.z) : mia.h;
+    zu = sp > 0.35 ? gang : nah ? Math.atan2(px - mia.x, pz - mia.z) : mia.h;
   mia.h += wrap((fix && sp < 0.35 ? -0.35 * Math.sign(fix.x) : zu) - mia.h) * (1 - Math.exp(-dt * 3.5));
   mia.hop = Math.max(0, mia.hop - dt);
   if (!mia.hop) mia.freude = false;

@@ -164,10 +164,10 @@ function makeFigure(o) {
         if (
           y > m.saum + (TS.kurz || 0) * m.f + 0.02 &&
           halsF(m, x, y, z, TS.hals || 0) > 0.022 &&
-          (w < 0.5 ? true : t < TS.arm - (top.k === 'tee' ? 0.26 : 0.07))
+          (w < 0.5 ? true : t < TS.arm - (istTee(top.k) ? 0.26 : 0.07))
         )
           v = 1;
-        if (w > 0.5 && t >= TS.arm - (top.k === 'tee' ? 0.26 : 0.07)) v = 0;
+        if (w > 0.5 && t >= TS.arm - (istTee(top.k) ? 0.26 : 0.07)) v = 0;
       } else if (
         /* Brustpartie unter Tanktop, Bikini und Badeanzug: immer vom Stoff bedeckt */
         z > m.hz &&

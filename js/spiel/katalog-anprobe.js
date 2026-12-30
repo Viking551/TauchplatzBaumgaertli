@@ -4,7 +4,7 @@ function shop() {
   $('tabs').innerHTML = TABS.map(([k, n]) => `<button data-k="${k}" aria-pressed="${k === tab}">${n}</button>`).join('');
   $('cur').innerHTML =
     cur && fitNow()[cur.slot] === cur.id
-      ? `<b>${cur.name}</b>${cur.price}${cur.u ? `<br><a href="${cur.url}" target="_blank" rel="noopener">Im Shop ansehen</a>` : ''}`
+      ? `<b>${cur.name}</b>${cur.price}${groesse(cur) ? `<small class="gr">${groesse(cur)}</small>` : ''}${cur.u ? `<br><a href="${cur.url}" target="_blank" rel="noopener">Im Shop ansehen</a>` : ''}`
       : '<b>Was ziehst du an?</b>Antippen zum Anprobieren';
   $('tabs').scrollLeft = tl;
   {

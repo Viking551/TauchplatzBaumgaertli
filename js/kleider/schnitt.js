@@ -12,6 +12,16 @@ const SCHNITT = {
     fit: { m: [0.34, 0.009], f: [0.3, 0.008], k: [0.55, 0.009] },
     glatt: 3,
   },
+  /* Oversize: gerade und weit geschnitten, lange breite Ärmel bis zum Ellbogen, tiefer Saum */
+  otee: {
+    hals: 0.022,
+    arm: 1.0,
+    kurz: 0.012,
+    off: 0.009,
+    fit: { m: [1.05, 0.036], f: [1.02, 0.029], k: [1, 0.024] },
+    glatt: 5,
+    aermel: 0.03,
+  },
   polo: {
     arm: 0.66,
     kurz: 0.045,
@@ -54,6 +64,7 @@ const SCHNITT = {
   shorts: { bein: 0.72, off: 0.014, glatt: 5, flare: 0.03 },
   boxer: { bein: 0.46, off: 0.005, glatt: 2, flare: 0.003 },
 };
+const istTee = (k) => k === 'tee' || k === 'otee';
 const GEW = {};
 /* Umriss des Rumpfs ohne Arme: R(y, Winkel) = Radius der konvexen Hülle, über die Höhe geglättet */
 const HUELLE = {};
@@ -211,7 +222,7 @@ function schneide(s, art, grob) {
     });
   };
   /* Umfang des Rumpfs je Höhe als konvexe Hülle, für den Stoffschlauch unterhalb der Taille */
-  const schl = art === 'tee',
+  const schl = istTee(art),
     saum = m.saum + (S.kurz || 0) * m.f,
     yc = m.bund + 0.035 * m.f,
     czz = m.J('spine03').z,
@@ -598,13 +609,13 @@ function schneide(s, art, grob) {
     });
   }
   /* bequeme Weite an Ärmeln */
-  if (art === 'tee' || art === 'polo' || art === 'hoodie' || art === 'pulli' || art === 'tjacke') {
+  if (istTee(art) || art === 'polo' || art === 'hoodie' || art === 'pulli' || art === 'tjacke') {
     N = nor();
     P.forEach((p, i) => {
       const t = armT(m, p[0], p[1], p[2], aw(W[i])),
         e =
-          art === 'tee' || art === 'polo'
-            ? 0.0055 * ss(0.2, 0.65, t)
+          istTee(art) || art === 'polo'
+            ? (S.aermel || 0.0055) * ss(S.aermel ? -0.1 : 0.2, S.aermel ? 0.75 : 0.65, t)
             : (art === 'tjacke' ? 0.012 : 0.009) * ss(0.3, 1.2, t) * (1 - ss(1.75, 1.95, t));
       for (let k = 0; k < 3; k++) p[k] += N[i][k] * e * m.f;
     });
@@ -612,7 +623,7 @@ function schneide(s, art, grob) {
   N = nor();
   /* Rand am Halsausschnitt für das Rippbündchen */
   let kragen = null;
-  if (art === 'tee' || art === 'pulli') {
+  if (istTee(art) || art === 'pulli') {
     const L = [];
     for (let i = 0; i < P.length; i++)
       if (rand[i] && aw(W[i]) < 0.45 && P[i][1] > m.brust + 0.02 && Math.abs(P[i][0]) < 0.13 * m.f)

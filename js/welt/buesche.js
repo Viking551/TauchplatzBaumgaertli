@@ -10,7 +10,8 @@
   }
   for (let i = 0; i < 34; i++) {
     const x = i < 18 ? -19 + i * 1.1 : 18.5 + (i - 18) * 1.6;
-    if (x > -1.8 && x < 4) continue;
+    /* Laden, Füllstation und freie Sicht auf die Partnerwand */
+    if (x > -6.6 && x < 4) continue;
     bs.push([x, 21.6 + (i % 3) * 0.4, 0.75 + (i % 3) * 0.2]);
   }
   for (let i = 0; i < 80; i++) {

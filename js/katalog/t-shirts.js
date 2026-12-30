@@ -1,11 +1,11 @@
 /* Katalog: t-shirts */
 const KATALOG=[];
 KATALOG.push(
-{"id":"zshirt","name":"Zugersee Tauchplatz-Shirt","n":49.9,"ab":false,"tab":"shirt","slot":"oben","s":{"k":"tee","c":"#2c2c30","f":["alpha",0.055,0.04,0.13,0.17],"arm":"ZUGERSEE","b":["map",0.27,0.475,0,0.02],"z":"logo"},"u":"5bar-zugersee-tauchplatz-shirt-mit-swisstopo-daten"},
+{"id":"zshirt","name":"Zugersee Tauchplatz-Shirt","n":49.9,"ab":false,"tab":"shirt","slot":"oben","s":{"k":"tee","c":"#2c2c30","f":["alpha",0.055,0.04,0.13,0.17],"arm":"ZUGERSEE","b":["map",0.23,0.405,0,0.092],"z":["logo",0.052,0.332]},"u":"5bar-zugersee-tauchplatz-shirt-mit-swisstopo-daten"},
 {"id":"retro","name":"Retro Diver Shirt Unisex","n":49.9,"ab":true,"tab":"shirt","slot":"oben","s":{"k":"tee","c":"#0a7a9e","f":["retro",0.36,0.33,0,0.13],"z":"logob"},"u":"5bar-retro-diver-shirt-2"},
 {"id":"retrom","name":"Taucher-Shirt Vintage Herren","n":49.9,"ab":false,"tab":"shirt","slot":"oben","s":{"k":"tee","c":"#f7f7f5","f":["retro",0.37,0.34,0,0.113],"z":"logob"},"u":"5bar-retro-diver-shirt-1"},
 {"id":"bubble","name":"Bubble Diver Damen-Shirt","n":49.9,"ab":false,"tab":"shirt","slot":"oben","s":{"k":"tee","c":"#f7f7f5","f":["bubble",0.48,0.54,0,0],"z":"logob"},"u":"bubble-diver-damen-t-shirt"},
-{"id":"d12bio","name":"D12 Bio-Shirt Oversized","n":55,"ab":false,"tab":"shirt","slot":"oben","s":{"k":"tee","c":"#1c1c20","f":["d12s",0.06,0.109,0.13,0.16],"z":["logo",0.1,0.29]},"u":"d12-bio-shirt-tauchen-oversized-gestickt-5bar"},
+{"id":"d12bio","name":"D12 Bio-Shirt Oversized","n":55,"ab":false,"tab":"shirt","slot":"oben","s":{"k":"otee","c":"#1c1c20","f":["d12s",0.06,0.109,0.13,0.16],"z":["logo",0.1,0.29]},"u":"d12-bio-shirt-tauchen-oversized-gestickt-5bar"},
 {"id":"d12f","name":"D12 Shirt Damen/Unisex","n":49.9,"ab":true,"tab":"shirt","slot":"oben","s":{"k":"tee","c":"#e0b0d6","f":["d12b",0.09,0.163,0.13,0.14],"z":"logob"},"u":"5bar-d12-shirt-1"},
 {"id":"dsw","name":"Dive Switzerland Shirt","n":49.9,"ab":false,"tab":"shirt","slot":"oben","s":{"k":"tee","c":"#1c1c20","f":["dsw",0.426,0.45,0,0.045],"z":"logo"},"u":"dive-switzerland-shirt"},
 {"id":"estd","name":"5bar Diving ESTD 2024","n":49.9,"ab":true,"tab":"shirt","slot":"oben","s":{"k":"tee","c":"#1c1c20","f":["estd",0.39,0.274,0,0.102],"z":"logo"},"u":"5bar-estd-2024-shirt-1"},

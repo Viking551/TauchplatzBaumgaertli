@@ -71,7 +71,7 @@ function zieheKleiderAn(teile) {
         an('spine01', o, q * 0.034 * m.f, m.hals - 0.032 * m.f, OEZ(s, q * 0.034 * m.f, m.hals - 0.032 * m.f) + 0.004);
       }
   }
-  if (top.k === 'tee' || top.k === 'pulli')
+  if (istTee(top.k) || top.k === 'pulli')
     an(
       'spine01',
       mesh(
