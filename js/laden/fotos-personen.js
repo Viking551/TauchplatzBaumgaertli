@@ -34,7 +34,7 @@ const PERSONEN = {
   d12bio: {
     bild: 'markus',
     name: 'Markus',
-    text: 'Psst, ich glaub, er ist noch Single. Und das Shirt ist oversize: Hier empfehle ich generell eine Grösse kleiner.',
+    text: 'Psst, ich glaube, Markus ist noch Single. Und das Shirt ist oversize: Hier empfehle ich generell eine Grösse kleiner.',
     leise: true,
   },
   retro: { bild: 'claudia', name: 'Claudia', text: 'Claudia isch en cooli, gäl?', leise: false },
