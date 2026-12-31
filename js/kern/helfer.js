@@ -12,6 +12,17 @@ const LINE = 0,
   LINE2 = 0,
   LINEH = 0,
   toon = (c, o) => std(c, o);
+/* zählt für den Ladebalken, welche Bilder noch unterwegs sind */
+const BILDER = THREE.DefaultLoadingManager;
+{
+  let da = 0,
+    alle = 0;
+  BILDER.offen = () => alle - da;
+  const a = BILDER.itemStart,
+    b = BILDER.itemEnd;
+  BILDER.itemStart = (u) => (alle++, a(u));
+  BILDER.itemEnd = (u) => (da++, b(u));
+}
 const loader = new THREE.TextureLoader(),
   sr = (t) => {
     t.encoding = THREE.sRGBEncoding;

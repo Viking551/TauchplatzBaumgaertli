@@ -33,5 +33,12 @@ const { BILD, HAUT, KATALOG } = new Function(
 )();
 for (const p of [...Object.values(BILD), ...Object.values(HAUT)]) if (!fs.existsSync(path.join(W, p))) melde(p + ' fehlt');
 for (const a of KATALOG) if (!BILD[a.id]) melde('Artikel ' + a.id + ' hat kein Produktbild');
+/* Summen für den Ladebalken in index.html nachführen */
+{
+  const kb = Math.round(liste.reduce((s, f) => s + fs.statSync(path.join(W, f)).size, 610000) / 1024),
+    /* +1 für three.js, der Balken selbst zählt nicht mit */
+    neu = html.replace(/data-anzahl="\d+" data-kb="\d+"/, `data-anzahl="${liste.length}" data-kb="${kb}"`);
+  if (neu !== html) fs.writeFileSync(path.join(W, 'index.html'), neu);
+}
 console.log(fehler ? fehler + ' Fehler' : `Alles in Ordnung: ${liste.length} Dateien, ${KATALOG.length} Artikel`);
 process.exit(fehler ? 1 : 0);

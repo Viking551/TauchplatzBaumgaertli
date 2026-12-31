@@ -763,6 +763,46 @@ body {
   line-height: 1.25;
   text-align: left;
 }
+/* Ladebalken: beim Start und beim Raumwechsel */
+#lade p,
+#raum p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 10px;
+  max-width: none;
+  font-size: 16px;
+  font-weight: 500;
+}
+#lade i,
+#raum i {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.22);
+}
+#lade u,
+#raum u {
+  display: block;
+  height: 100%;
+  background: var(--pike);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s linear;
+}
+#raum {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(300px, 72vw);
+  transform: translate(-50%, -50%);
+  color: #fff;
+}
+#raum[hidden] {
+  display: none;
+}
 /* Tipp zur Grösse */
 .gr {
   display: block;

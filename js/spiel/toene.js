@@ -1,10 +1,14 @@
 /* Ton: Schritte im Takt der Füsse, dazu je nach Ort Musik oder Geräusch. Browser erlauben Ton erst nach dem ersten Antippen */
-const TON = { ctx: null, schritte: [], letzter: -1, laut: 0.13 };
+const TON = { ctx: null, schritte: [], letzter: -1, laut: 0.22 };
 TON.an = () => save.ton !== 0;
 TON.wecken = () => {
   const A = window.AudioContext || window.webkitAudioContext;
   if (!A || !TON.an()) return;
   if (!TON.ctx) {
+    /* iPhone: ohne das bleibt alles stumm, wenn der Lautlos-Schalter an ist */
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = 'playback';
+    } catch (e) {}
     try {
       const c = (TON.ctx = new A()),
         s = atob(SCHRITTE.daten),
@@ -50,9 +54,9 @@ TON.schritt = (v, anteil = 1) => {
 /* Schleifen je Ort. Jede Datei hat vorne und hinten 0.5 s Überhang, geschlauft wird genau die Länge dazwischen.
    Geladen wird erst, wenn man den Ort betritt */
 TON.orte = {
-  laden: { datei: 'toene/laden.mp3', dauer: 128.01297052154194, laut: 0.16, vonVorne: true },
-  draussen: { datei: 'toene/natur.mp3', dauer: 120.54816326530612, laut: 0.16 },
-  tauchen: { datei: 'toene/tauchen.mp3', dauer: 40, laut: 0.5 },
+  laden: { datei: 'toene/laden.mp3', dauer: 128.01297052154194, laut: 0.5, vonVorne: true },
+  draussen: { datei: 'toene/natur.mp3', dauer: 120.54816326530612, laut: 0.45 },
+  tauchen: { datei: 'toene/tauchen.mp3', dauer: 40, laut: 1.2 },
 };
 TON.wo = () => {
   if (me && me.root.parent === inn) return ['laden', 1];
@@ -65,7 +69,10 @@ TON.laden = (o) => {
     .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
     .then((a) => new Promise((ja, nein) => TON.ctx.decodeAudioData(a, ja, nein)))
     .then((b) => (o.puffer = b))
-    .catch(() => {});
+    .catch(() => {
+      /* Netz weg: später nochmals versuchen, höchstens fünfmal */
+      if ((o.versuche = (o.versuche || 0) + 1) < 5) setTimeout(() => (o.holt = false), 3000);
+    });
 };
 /* Jedes Bild: der Ton des Orts blendet ein, die anderen blenden aus */
 TON.tick = (dt) => {

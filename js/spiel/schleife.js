@@ -6,6 +6,8 @@ function loop(n) {
   last = n;
   t += dt;
   TON.tick(dt);
+  /* ein neuer Raum wird gerade vorbereitet, der Balken braucht die Rechenzeit */
+  if (RAUM.laedt) return;
   if (me && me.root.parent === stu) {
     if (mode === 'laden') studio(dt);
     if (me.root.parent === stu) {
@@ -117,6 +119,28 @@ function loop(n) {
   R.render(world, cam);
 }
 size();
-$('lade').hidden = true;
-document.querySelector('.pick').hidden = false;
-requestAnimationFrame(loop);
+/* Programm ist da: jetzt noch Bilder abwarten und die Welt vorbereiten, dann erscheint die Auswahl */
+if (location.hash) {
+  /* Direktstart */
+  $('lade').hidden = true;
+  document.querySelector('.pick').hidden = false;
+  requestAnimationFrame(loop);
+} else {
+  START.ende = 1;
+  RAUM.vorbereiten(
+    world,
+    (p) => {
+      START.bilder = [p, 1];
+      START.zeig();
+    },
+    () => {
+      START.ende = 2;
+      START.zeig();
+      setTimeout(() => {
+        $('lade').hidden = true;
+        document.querySelector('.pick').hidden = false;
+        requestAnimationFrame(loop);
+      }, 250);
+    },
+  );
+}

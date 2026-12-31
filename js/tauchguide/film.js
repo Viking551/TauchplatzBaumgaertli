@@ -675,7 +675,7 @@ const FILM = { an: false };
     ICH.wz = -99;
     ICH.dreh = 0;
     me.cfg.geste = null;
-    fade(() => {
+    raumwechsel(a === 'ruesten' ? 'Rüstbank' : 'Tauchgang', world, () => {
       BUDDY.ablegen();
       art = a;
       R_ = ROUTEN[level];
@@ -746,7 +746,7 @@ const FILM = { an: false };
   FILM.ende = () => {
     if (!FILM.an || mode === 'wait') return;
     mode = 'wait';
-    fade(() => {
+    raumwechsel('Baumgärtli', world, () => {
       FILM.an = false;
       LWL.licht = LWL.nacht = LWL.dunkel = 0;
       document.body.classList.remove('film');

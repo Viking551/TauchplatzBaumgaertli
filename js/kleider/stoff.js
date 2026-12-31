@@ -5,8 +5,9 @@ const bilder = {},
     bilder[n] ||
     (bilder[n] = new Promise((r) => {
       const i = new Image();
-      i.onload = () => r(i);
-      i.onerror = () => r(null);
+      BILDER.itemStart(n);
+      i.onload = () => (BILDER.itemEnd(n), r(i));
+      i.onerror = () => (BILDER.itemEnd(n), r(null));
       i.src = BILD[n];
     }));
 let WEB = null;

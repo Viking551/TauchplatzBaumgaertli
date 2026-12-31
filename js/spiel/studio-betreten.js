@@ -4,7 +4,7 @@ let raum = 'shop';
 function studioRein() {
   mode = 'wait';
   stop();
-  fade(() => {
+  raumwechsel('Design Studio', stu, () => {
     mode = 'laden';
     raum = 'studio';
     stu.add(me.root);
@@ -27,7 +27,7 @@ function studioRein() {
 function studioRaus() {
   mode = 'wait';
   stop();
-  fade(() => {
+  raumwechsel('5bar-Shop', inn, () => {
     mode = 'laden';
     raum = 'shop';
     inn.add(me.root);

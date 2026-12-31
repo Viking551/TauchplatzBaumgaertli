@@ -48,6 +48,7 @@ try {
   R = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true, powerPreference: 'high-performance' });
 } catch (e) {
   document.querySelector('#start p').textContent = 'Dieses Gerät kann die 3D-Welt leider nicht anzeigen.';
+  $('lade').hidden = true;
 }
 R.outputEncoding = THREE.sRGBEncoding;
 R.toneMapping = THREE.ACESFilmicToneMapping;

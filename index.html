@@ -23,7 +23,7 @@
 
 <section id="start">
   <div><h1>5bar am Baumgärtli</h1><p>Anziehen, spazieren, abtauchen.</p></div>
-  <p id="lade">Die Welt wird geladen …</p><div><div class="pick" hidden><button data-s="f">Frau</button><button data-s="k">Kind</button><button data-s="m">Mann</button></div></div>
+  <div id="lade" role="progressbar" aria-label="Ladefortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><p><span id="ltext">Die Welt wird geladen</span><b class="num" id="lzahl">0 %</b></p><i><u id="lbalken"></u></i></div><div><div class="pick" hidden><button data-s="f">Frau</button><button data-s="k">Kind</button><button data-s="m">Mann</button></div></div>
 </section>
 
 <section class="sheet" id="shop" hidden aria-label="Katalog">
@@ -37,7 +37,8 @@
 <div id="gross" role="dialog" aria-modal="true" aria-label="Karte des Zugersees" hidden><svg id="ksvg" xmlns="http://www.w3.org/2000/svg"></svg><p>Mit zwei Fingern zoomen, mit einem schieben</p><button id="kzu">Schliessen</button></div>
 <div id="film" hidden><b class="num" id="ftief" hidden></b><canvas id="fprofil" role="img" aria-label="Tauchprofil: Tiefe und Zeit" hidden></canvas><p id="ftext" role="status"></p><button id="fweg">Überspringen</button></div>
 <div id="person" hidden></div>
-<div id="fade"></div>
+<div id="fade"><div id="raum" role="progressbar" aria-label="Raum wird geladen" aria-valuemin="0" aria-valuemax="100" hidden><p><span id="rtext"></span><b class="num" id="rzahl"></b></p><i><u id="rbalken"></u></i></div></div>
+<script src="js/kern/ladebalken.js" data-anzahl="176" data-kb="4289"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <!-- Reihenfolge beibehalten: spätere Dateien benutzen frühere -->
@@ -251,6 +252,7 @@
 <script src="js/spiel/kamera-draussen.js"></script>
 <script src="js/spiel/luftblasen.js"></script>
 <script src="js/spiel/sprechblasen.js"></script>
+<script src="js/spiel/raum-laden.js"></script>
 <script src="js/spiel/laden-betreten.js"></script>
 <script src="js/spiel/studio-betreten.js"></script>
 <script src="js/spiel/katalog-oeffnen.js"></script>

@@ -26,7 +26,7 @@ function enter() {
   karte = null;
   mode = 'wait';
   stop();
-  fade(() => {
+  raumwechsel('5bar-Shop', inn, () => {
     mode = 'laden';
     BUDDY.ablegen(); // in den Laden geht man ohne Flaschen
     me.cfg.geste = null;
@@ -68,7 +68,7 @@ function leave() {
   if (mode !== 'laden' && mode !== 'list') return;
   mode = 'wait';
   stop();
-  fade(() => {
+  raumwechsel('Baumgärtli', world, () => {
     mode = 'walk';
     raum = 'shop';
     world.add(me.root);
