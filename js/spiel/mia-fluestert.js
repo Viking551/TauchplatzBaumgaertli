@@ -1,6 +1,7 @@
 /* Mia kommt zur Figur und flüstert ihr etwas ins Ohr (leise) oder sagt es ihr ganz normal. Für Ladenrundgang und Katalog */
 let FL = null;
-function fluestern(text, leise = true) {
+/* antwort: was deine Figur danach zu Mia sagt, schluss: was Mia darauf erwidert */
+function fluestern(text, leise = true, antwort = '', schluss = '') {
   const imKatalog = mode === 'shop';
   if ((mode !== 'laden' && !imKatalog) || raum !== 'shop' || G) return false;
   const mitte = imKatalog ? PODEST : pos,
@@ -52,7 +53,9 @@ function fluestern(text, leise = true) {
     t1 = Math.max(0.5, weg / 1.35),
     /* längere Sätze bleiben länger stehen */
     LG = Math.max(0, text.length / 15 - 4.6),
-    T = 6.4 + LG,
+    /* Zeit für die Antwort */
+    AZ = (antwort ? 4.4 : 0) + (schluss ? 5 : 0),
+    T = 6.4 + LG + AZ,
     off = V3(0, 0, 0);
   let zeit = 0,
     gesagt = false,
@@ -85,7 +88,7 @@ function fluestern(text, leise = true) {
         x = x0 + (zx - x0) * e,
         z = z0 + (zz - z0) * e,
         nah = leise ? ss(0, 0.7, q) * (1 - ss(5.2 + LG, 6 + LG, q)) : 0,
-        kopfHin = (leise ? 1 : 0.7) * ss(0.2, 0.9, q) * (1 - ss(5.4 + LG, 6.1 + LG, q)),
+        kopfHin = (leise ? 1 : 0.7) * ss(0.2, 0.9, q) * (1 - ss(5.4 + LG + AZ, 6.1 + LG + AZ, q)),
         gang = Math.atan2(zx - x0, zz - z0),
         zuOhr = Math.atan2(mitte.x - vor.x * 0.02 - zx, mitte.z - vor.z * 0.02 - zz);
       /* deine Figur hört zu: Kopf leicht zu Mia geneigt, danach ein Blick zu ihr */
@@ -153,10 +156,24 @@ function fluestern(text, leise = true) {
         mia.say(text, 4.9 + LG, leise ? 'f' : '');
         if (!leise) mia.freude = true;
       }
+      if (antwort && !FL.redet && !FL.fertig && q > 6.1 + LG) {
+        FL.redet = true;
+        mia.tt = 0;
+        $('talk').textContent = antwort;
+        $('talk').dataset.wer = 'Du';
+        $('talk').dataset.gross = '';
+        if (save.sex === 'm') mia.freude = true;
+      }
+      if (schluss && FL.redet && !FL.fertig && q > 10.2 + LG) {
+        FL.fertig = true;
+        FL.redet = false;
+        mia.freude = true;
+        mia.say(schluss, 4.8);
+      }
       mia.tt -= dt;
       mia.zier(dt, t);
       /* Kamera */
-      const kf = ss(0, 0.9, zeit) * (imKatalog ? 1 - ss(5.6 + LG, 6.4 + LG, q) : 1),
+      const kf = ss(0, 0.9, zeit) * (imKatalog ? 1 - ss(5.6 + LG + AZ, 6.4 + LG + AZ, q) : 1),
         hy = mitte.y + (me.hoehe + mia.hoehe) * 0.5 * 0.9,
         mx = (mitte.x + zx) / 2,
         mz = (mitte.z + zz) / 2;

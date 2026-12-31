@@ -54,7 +54,8 @@ function loop(n) {
       $('where').hidden = false;
       $('deep').hidden = true;
     }
-    if (mia.tt > 0 && mode !== 'list') blase(mia.root, 1.86, $('shop').hidden ? 70 : 10, true);
+    if (FL?.redet) blase(me.root, me.hoehe + 0.12, $('shop').hidden ? 70 : 10, true);
+    else if (mia.tt > 0 && mode !== 'list') blase(mia.root, 1.86, $('shop').hidden ? 70 : 10, true);
     else $('talk').className = 'off';
     R.render(inn, cam);
     return;

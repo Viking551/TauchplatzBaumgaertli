@@ -36,6 +36,13 @@ const PERSONEN = {
     name: 'Markus',
     text: 'Psst, ich glaube, Markus ist noch Single. Und das Shirt ist oversize: Hier empfehle ich generell eine Grösse kleiner.',
     leise: true,
+    /* was die eigene Figur darauf sagt */
+    antwort: {
+      m: 'Alles klar, das muss ich meiner Kollegin weitererzählen.',
+      f: 'Oh, spannend! Gibst du mir seine Telefonnummer?',
+    },
+    /* und was Mia darauf erwidert */
+    schluss: { f: 'Schreib uns auf info@5bar.ch, wir leiten es gerne weiter.' },
   },
   retro: { bild: 'claudia', name: 'Claudia', text: 'Claudia isch en cooli, gäl?', leise: false },
 };
@@ -44,7 +51,8 @@ const personFoto = (id) => {
   if (!p) return false;
   zeigBild(`personen/${p.bild}.webp`, `${p.name} trägt dieses Shirt`, 2600, () => {
     /* draussen am Schaufenster ist Mia nicht dabei */
-    if (!fluestern(p.text, p.leise)) say((p.leise ? 'Mia flüstert: ' : 'Mia: ') + p.text, 4200 + p.text.length * 25);
+    if (!fluestern(p.text, p.leise, p.antwort?.[save.sex], p.schluss?.[save.sex]))
+      say((p.leise ? 'Mia flüstert: ' : 'Mia: ') + p.text, 4200 + p.text.length * 25);
   });
   return true;
 };
