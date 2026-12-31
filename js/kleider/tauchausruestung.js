@@ -158,7 +158,6 @@ function baueTauchgeraet(teile) {
     const G = new THREE.Group(),
       q0 = m.f,
       st = std('#cfd4d6', { metalness: 0.5, roughness: 0.32 }),
-      sw = std('#141518', { roughness: 0.85 }),
       cr = std('#c3c8cb', { metalness: 0.95, roughness: 0.18 }),
       gum = std('#101114', { roughness: 0.55 }),
       X = 0.092 * q0,
@@ -226,9 +225,61 @@ function baueTauchgeraet(teile) {
     }
     const pl = mesh(box(0.26 * q0, 0.4 * q0, 0.012), std('#33383b', { metalness: 0.7, roughness: 0.4 }), 0, -0.02, 0.112 * q0);
     G.add(pl);
-    const wi = mesh(new THREE.TorusGeometry(0.155 * q0, 0.052 * q0, 12, 40), sw, 0, -0.01, 0.082 * q0);
-    wi.scale.set(1.02, 1.42, 0.62);
-    G.add(wi);
+    /* Tarierblase, prall aufgeblasen: ein Ring um die Platte, der sich seitlich um die Flaschen legt */
+    {
+      const N = 132,
+        M = 20,
+        P = [],
+        I = [],
+        naht = [],
+        ring = (w) => {
+          const c = Math.cos(w),
+            q = Math.sin(w),
+            /* oben etwas schlanker, unten am dicksten */
+            r = 0.05 - 0.005 * q,
+            x = 0.182 * Math.sign(c) * Math.pow(Math.abs(c), 0.8),
+            y = 0.216 * Math.sign(q) * Math.pow(Math.abs(q), 0.8) + 0.028,
+            /* liegt satt auf den beiden Flaschen auf */
+            z = Math.sqrt(Math.max(0.0022, (0.082 + r * 0.8) ** 2 - (Math.abs(x) - 0.092) ** 2));
+          return [x, y, z, r];
+        };
+      for (let i = 0; i <= N; i++) {
+        const w = (i / N) * Math.PI * 2,
+          [x, y, z, r] = ring(w),
+          [x1, y1] = ring(w + 0.02),
+          [x0, y0] = ring(w - 0.02),
+          l = Math.hypot(x1 - x0, y1 - y0),
+          nx = (y1 - y0) / l,
+          ny = -(x1 - x0) / l;
+        for (let j = 0; j <= M; j++) {
+          const v = (j / M) * Math.PI * 2,
+            /* Falten im Stoff laufen zur Naht am Rand hin */
+            falte =
+              1 +
+              0.05 * Math.sin(w * 22 + Math.sin(w * 5) * 1.5) * Math.abs(Math.cos(v)) ** 1.5 -
+              0.05 * Math.max(0, Math.cos(v)) ** 24,
+            a = Math.cos(v) * r * falte,
+            t = Math.sin(v) * r * 1.02;
+          P.push((x + nx * a) * q0, (y + ny * a) * q0, (z + t) * q0);
+          if (i < N && j < M) {
+            const k = i * (M + 1) + j;
+            I.push(k, k + M + 1, k + 1, k + 1, k + M + 1, k + M + 2);
+          }
+        }
+        if (i < N) naht.push(V3((x + nx * r * 1.01) * q0, (y + ny * r * 1.01) * q0, z * q0));
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+      g.setIndex(I);
+      g.computeVertexNormals();
+      G.add(
+        mesh(g, std('#1d1f23', { roughness: 0.62, side: THREE.DoubleSide })),
+        mesh(
+          new THREE.TubeGeometry(new THREE.CatmullRomCurve3(naht, true), 90, 0.0042 * q0, 6, true),
+          std('#34383d', { roughness: 0.7 }),
+        ),
+      );
+    }
     add('spine03', G, 0, m.brust - 0.13 * m.f, bz - 0.215 * m.f, 'tank');
     G.userData.tank = 1;
     /* Gurte vorne über die Schultern */

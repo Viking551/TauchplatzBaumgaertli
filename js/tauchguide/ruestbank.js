@@ -19,6 +19,17 @@ const BANK = { x: 3.27, z: [21.2, 22.06], plaetze: [] };
     for (const o of [-0.15, 0.15]) G.add(mesh(box(0.045, top - 0.04, 0.045), st_, BANK.x + o, y0 + (top - 0.04) / 2, z));
     G.add(mesh(box(0.34, 0.035, 0.045), st_, BANK.x, y0 + top - 0.057, z));
   }
+  /* Holzwand hinter den Flaschen: hier lehnen die Doppelgeräte an, damit nichts kippt */
+  {
+    const vorne = BANK.x + 0.0845 * m.f,
+      hoch = 0.45;
+    for (let i = 0; i < 3; i++) {
+      const b = mesh(box(0.024, 0.142, z1 - z0), holz, vorne + 0.012, y0 + top + 0.078 + i * 0.15, zm);
+      G.add(b);
+    }
+    for (const z of [z0 + 0.06, zm, z1 - 0.06])
+      G.add(mesh(box(0.04, hoch + 0.03, 0.045), st_, vorne + 0.044, y0 + top + (hoch - 0.03) / 2 + 0.015, z));
+  }
   const kf = KOPF.m;
   for (const z of BANK.z) {
     const t_ = nik.zeug('tank').clone(true),

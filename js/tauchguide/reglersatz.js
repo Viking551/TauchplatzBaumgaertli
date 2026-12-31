@@ -74,8 +74,8 @@ const REGLER = [];
             const p = P[i];
             /* Flaschen und Blase */
             for (const z of BANK.z)
-              if (Math.abs(p.z - z) < 0.2 && p.y > BANK.top - 0.05 && p.y < BANK.top + 0.52 && p.x > BANK.x - 0.17)
-                p.x = BANK.x - 0.17;
+              if (Math.abs(p.z - z) < 0.2 && p.y > BANK.top - 0.05 && p.y < BANK.top + 0.52 && p.x > BANK.x - 0.185)
+                p.x = BANK.x - 0.185;
             /* Bank: von oben aufliegen, seitlich davor hängen */
             if (p.x > BANK.x - 0.185 && p.y < BANK.top + 0.012 && p.y > BANK.top - 0.09) {
               if (p.x < BANK.x - 0.14 && p.y < BANK.top - 0.012) p.x = BANK.x - 0.185;

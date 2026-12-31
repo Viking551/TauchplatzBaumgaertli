@@ -271,11 +271,12 @@ const FILM = { an: false };
           greif('R', P.maske.position, m_, 0.085);
         }
         const D = 2.45 * breit();
-        schau(2.85 + D * 0.8, Y0 + 1.62, 21.6 - D * (0.55 - 0.1 * u), 2.85, Y0 + 1.1, 21.62);
+        /* vom Kopfende der Bank her, sonst steht die Holzwand im Bild */
+        schau(3.3, Y0 + 1.85, 21.5 - D * (0.74 - 0.08 * u), 2.72, Y0 + 1.12, 21.7);
         /* Zusatzausrüstung aus der Nähe: Gurt von vorne, linke Tasche bei dir, rechte Tasche beim Buddy */
         if (T > T1 && T < T1 + PACK) {
           const w = wide() ? 0 : 1;
-          if (pi === 0) schau(3.35, Y0 + 1.75, Z1 - 0.62 - 0.35 * w, DX + 0.12, Y0 + 1.42 - 0.05 * w, Z1);
+          if (pi === 0) schau(3.24, Y0 + 1.75, Z1 - 0.62 - 0.35 * w, DX + 0.12, Y0 + 1.42 - 0.05 * w, Z1);
           else if (pi === 1) schau(DX + 0.05, Y0 + 1.5, Z1 - 1.45 - 0.6 * w, DX + 0.3, Y0 + 1.12, Z1);
           else schau(DX + 0.5, Y0 + 1.6, Z2 + 0.92, DX + 0.12, Y0 + 1.0, Z2);
         }
